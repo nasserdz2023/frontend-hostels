@@ -191,7 +191,9 @@
     "confirmDeleteTitle": "Confirmation de suppression",
     "confirmDeleteDesc": "Êtes-vous sûr de vouloir supprimer cet établissement ? Cette opération supprimera définitivement l'établissement et toutes les données associées et ne pourra pas être annulée.",
     "deleteSuccess": "Supprimé avec succès",
-    "deleteError": "Échec de la suppression"
+    "deleteError": "Échec de la suppression",
+    "fieldUpdated": "Terrain mis à jour avec succès",
+    "roomUpdated": "Salle mise à jour avec succès"
   },
   "rooms": {
     "title": "Salles et Installations",
@@ -215,7 +217,8 @@
     },
     "director_default": "مدير المؤسسة (تلقائي)",
     "responsible": "المسؤول عن القاعة",
-    "select_responsible": "اختر المسؤول"
+    "select_responsible": "اختر المسؤول",
+    "edit": "Modifier la salle"
   },
   "fields": {
     "nameAr": "Nom (AR)",

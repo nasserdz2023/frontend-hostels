@@ -54,7 +54,7 @@ export function Header({ onMenuClick, isSidebarCollapsed, navigationMode = 'clas
     const { user, logout } = useAuthStore();
 
     // Build display name from user data
-    const displayName = user ? `${user.firstname_ar || ''} ${user.lastname_ar || ''}`.trim() || user.email : 'مستخدم';
+    const displayName = user ? `${user.firstname_ar || ''} ${user.lastname_ar || ''}`.trim() || user.email : t('user');
     const userInitials = user
         ? (user.firstname_ar?.[0] && user.lastname_ar?.[0]
             ? `${user.firstname_ar[0]}.${user.lastname_ar[0]}`
@@ -148,12 +148,12 @@ export function Header({ onMenuClick, isSidebarCollapsed, navigationMode = 'clas
                         <DropdownMenuSeparator />
                         <DropdownMenuItem>
                             <Settings className="me-2 h-4 w-4" />
-                            <span>Settings</span>
+                            <span>{tNav("settings")}</span>
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem onClick={handleLogout} className="text-destructive focus:text-destructive">
                             <LogOut className="me-2 h-4 w-4" />
-                            <span>Log out</span>
+                            <span>{t("logout")}</span>
                         </DropdownMenuItem>
                     </DropdownMenuContent>
                 </DropdownMenu>

@@ -56,5 +56,8 @@
   "dairas": "الدوائر",
   "dairas_list": "قائمة الدوائر",
   "dairas_list_desc": "دوائر الولاية (التقسيم الإداري).",
-  "select_daira": "اختر الدائرة"
+  "select_daira": "اختر الدائرة",
+  "confirm_delete_daira": "Êtes-vous sûr de vouloir supprimer cette daïra ?",
+  "success_delete_daira": "Daïra supprimée avec succès",
+  "success_save_daira": "Daïra enregistrée avec succès"
 }

@@ -6,7 +6,9 @@
     "notFoundDescription": "Désolé, la page que vous recherchez n'existe pas ou a été déplacée.",
     "generic": "Une erreur est survenue",
     "genericDescription": "Désolé, une erreur inattendue s'est produite lors du traitement de votre demande.",
-    "adminErrorDescription": "Désolé, une erreur est survenue dans le panneau d'administration. Veuillez réessayer ou retourner à l'accueil."
+    "adminErrorDescription": "Désolé, une erreur est survenue dans le panneau d'administration. Veuillez réessayer ou retourner à l'accueil.",
+    "action_failed": "Échec de l'opération",
+    "unexpected": "Une erreur inattendue s'est produite"
   },
   "save": "Enregistrer",
   "cancel": "Annuler",
@@ -35,7 +37,10 @@
   "noData": "Aucune donnée",
   "noResults": "Aucun résultat",
   "error": "Une erreur s'est produite",
-  "success": "Opération réussie",
+  "success": {
+    "deleted": "Supprimé avec succès",
+    "saved": "Enregistré avec succès"
+  },
   "home": "Accueil",
   "required": "Requis",
   "optional": "Optionnel",
@@ -111,5 +116,28 @@
   "successUpdate": "تم التحديث بنجاح",
   "total": "الإجمالي",
   "updatedAt": "Mis à jour",
-  "updated_at": "آخر تعديل"
+  "updated_at": "آخر تعديل",
+  "logout": "Déconnexion",
+  "confirm_delete": "Êtes-vous sûr de vouloir supprimer ?",
+  "deleteConfirmation": "Êtes-vous sûr de vouloir supprimer cet élément ? Cette action est irréversible.",
+  "created": "Créé avec succès",
+  "savedSuccessfully": "Enregistré avec succès",
+  "successDelete": "Supprimé avec succès",
+  "showing": "Affichage",
+  "to": "à",
+  "today": "Aujourd'hui",
+  "results": "résultats",
+  "reference": "Référence",
+  "no_results": "Aucun résultat trouvé",
+  "system": "Système",
+  "user": "Utilisateur",
+  "email": "E-mail",
+  "role": "Rôle",
+  "institution": "Établissement",
+  "languages": {
+    "ar": "Arabe",
+    "fr": "Français",
+    "en": "Anglais"
+  },
+  "backToSite": "Retour au site"
 }

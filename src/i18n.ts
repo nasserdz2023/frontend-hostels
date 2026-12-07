@@ -6,13 +6,13 @@ export const defaultLocale = 'ar' as const;
 
 export type Locale = (typeof locales)[number];
 
-// Hostels-related translation modules
 async function loadMessages(locale: Locale) {
     const modules = [
         'common',
         'auth',
         'nav',
         'hostels',
+        'youth_hostels',
         'institutions',
         'locations',
         'settings',
@@ -41,5 +41,13 @@ export default getRequestConfig(async ({ requestLocale }) => {
     return {
         locale,
         messages: await loadMessages(locale as Locale),
+        onError(error) {
+            if (process.env.NODE_ENV !== 'production') {
+                console.error(`[i18n] ${error.code}: ${error.message}`);
+            }
+        },
+        getMessageFallback({ key }) {
+            return key.split('.').pop() ?? key;
+        },
     };
 });

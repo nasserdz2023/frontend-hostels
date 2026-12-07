@@ -190,8 +190,10 @@
     "confirmDeleteDesc": "هل أنت متأكد من رغبتك في حذف هذه المؤسسة؟ هذا الإجراء سيقوم بحذف المؤسسة وجميع البيانات المرتبطة بها نهائياً ولا يمكن التراجع عنه.",
     "deleteSuccess": "تم الحذف بنجاح",
     "deleteError": "حدث خطأ أثناء الحذف",
-    "confirmPermanentDelete": "Êtes-vous sûr de vouloir supprimer définitivement cet établissement ? Cette action est irréversible.",
-    "deletedPermanently": "Établissement supprimé définitivement !"
+    "confirmPermanentDelete": "هل أنت متأكد من الحذف النهائي لهذه المؤسسة؟ لا يمكن التراجع عن هذا الإجراء.",
+    "deletedPermanently": "تم حذف المؤسسة نهائياً!",
+    "fieldUpdated": "تم تحديث الملعب بنجاح",
+    "roomUpdated": "تم تحديث القاعة بنجاح"
   },
   "rooms": {
     "title": "القاعات والمرافق",
@@ -208,14 +210,15 @@
       "CLASSROOM": "قسم دراسي",
       "CONFERENCE": "قاعة محاضرات",
       "OTHER": "أخرى",
-      "classroom": "Classroom",
-      "hall": "Activity Hall",
-      "office": "Office",
-      "storage": "Storage"
+      "classroom": "قاعة دراسة",
+      "hall": "قاعة نشاطات",
+      "office": "مكتب",
+      "storage": "مخزن"
     },
     "responsible": "المسؤول عن القاعة",
     "select_responsible": "اختر المسؤول",
-    "director_default": "مدير المؤسسة (تلقائي)"
+    "director_default": "مدير المؤسسة (تلقائي)",
+    "edit": "تعديل القاعة"
   },
   "fields": {
     "nameAr": "الاسم بالعربية",
@@ -245,11 +248,11 @@
       "TRACK": "مضمار",
       "POOL": "مسبح",
       "OTHER": "أخرى",
-      "basketball": "Basketball",
-      "football": "Football",
-      "handball": "Handball",
-      "tennis": "Tennis",
-      "volleyball": "Volleyball"
+      "basketball": "كرة السلة",
+      "football": "كرة القدم",
+      "handball": "كرة اليد",
+      "tennis": "التنس",
+      "volleyball": "الكرة الطائرة"
     },
     "surfaces": {
       "artificial_grass": "عشب اصطناعي",

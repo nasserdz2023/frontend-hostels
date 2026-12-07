@@ -6,7 +6,9 @@
     "notFoundDescription": "Sorry, the page you are looking for does not exist or has been moved.",
     "generic": "Something went wrong",
     "genericDescription": "Sorry, an unexpected error occurred while processing your request.",
-    "adminErrorDescription": "Sorry, an error occurred in the admin panel. Please try again or return to the homepage."
+    "adminErrorDescription": "Sorry, an error occurred in the admin panel. Please try again or return to the homepage.",
+    "action_failed": "Action failed",
+    "unexpected": "An unexpected error occurred"
   },
   "save": "Save",
   "cancel": "Cancel",
@@ -36,7 +38,10 @@
   "noResults": "No results",
   "error": "Error",
   "home": "Home",
-  "success": "Success",
+  "success": {
+    "deleted": "Deleted successfully",
+    "saved": "Saved successfully"
+  },
   "required": "Required",
   "optional": "Optional",
   "all": "All",
@@ -111,5 +116,28 @@
   "successUpdate": "تم التحديث بنجاح",
   "total": "الإجمالي",
   "updatedAt": "Last updated",
-  "updated_at": "آخر تعديل"
+  "updated_at": "آخر تعديل",
+  "logout": "Log out",
+  "confirm_delete": "Are you sure you want to delete?",
+  "deleteConfirmation": "Are you sure you want to delete this item? This action cannot be undone.",
+  "created": "Created successfully",
+  "savedSuccessfully": "Saved successfully",
+  "successDelete": "Deleted successfully",
+  "showing": "Showing",
+  "to": "to",
+  "today": "Today",
+  "results": "results",
+  "reference": "Reference",
+  "no_results": "No results found",
+  "system": "System",
+  "user": "User",
+  "email": "Email",
+  "role": "Role",
+  "institution": "Institution",
+  "languages": {
+    "ar": "Arabic",
+    "fr": "French",
+    "en": "English"
+  },
+  "backToSite": "Back to site"
 }
