@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -31,6 +31,8 @@ import { format } from "date-fns";
 
 export default function ReservationsPage() {
   const t = useTranslations("youth_hostels");
+  const locale = useLocale();
+  const dateLocale = locale === "ar" ? "ar-DZ" : locale === "fr" ? "fr-DZ" : "en-US";
   const router = useRouter();
 
   const [reservations, setReservations] = useState<Reservation[]>([]);
@@ -139,47 +141,47 @@ export default function ReservationsPage() {
       const win = window.open('', '_blank');
       if(!win) return;
       win.document.write(`
-          <html dir="rtl" lang="ar">
-          <head><title>استمارة الشرطة - Fiche de Police</title>
+          <html dir="${locale === "ar" ? "rtl" : "ltr"}" lang="${locale}">
+          <head><title>${t("police_form_title")}</title>
           <style>
              body { font-family: Arial, sans-serif; padding: 40px; }
              table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-             th, td { border: 1px solid #000; padding: 10px; text-align: right; }
+             th, td { border: 1px solid #000; padding: 10px; text-align: ${locale === "ar" ? "right" : "left"}; }
              h1 { text-align: center; margin-bottom: 5px; }
              h2 { text-align: center; color: #555; }
              .info-grid { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 20px; gap: 10px; }
           </style>
           </head>
           <body>
-             <h1>الجمهورية الجزائرية الديمقراطية الشعبية</h1>
-             <h2>استمارة الشرطة - Fiche de Police</h2>
+             <h1>${t("algerian_republic")}</h1>
+             <h2>${t("police_form_title")}</h2>
              <hr style="margin: 20px 0;" />
-             <h3>معلومات الحجز</h3>
+             <h3>${t("reservation_info")}</h3>
              <div class="info-grid">
-               <p><strong>اسم النزيل الرئيسي:</strong> ${guestName}</p>
-               <p><strong>رقم الحجز:</strong> ${id.slice(0,8)}</p>
-               <p><strong>تاريخ الدخول:</strong> ${new Date(data.reservation.check_in_date).toLocaleDateString('ar-DZ')}</p>
-               <p><strong>تاريخ الخروج:</strong> ${new Date(data.reservation.check_out_date).toLocaleDateString('ar-DZ')}</p>
+               <p><strong>${t("main_guest_name")}:</strong> ${guestName}</p>
+               <p><strong>${t("reservation_number")}:</strong> ${id.slice(0,8)}</p>
+               <p><strong>${t("check_in_date")}:</strong> ${new Date(data.reservation.check_in_date).toLocaleDateString(dateLocale)}</p>
+               <p><strong>${t("check_out_date")}:</strong> ${new Date(data.reservation.check_out_date).toLocaleDateString(dateLocale)}</p>
              </div>
 
-             <h3>قائمة النزلاء (${data.guests.length})</h3>
+             <h3>${t("guests_list")} (${data.guests.length})</h3>
              <table>
-                <tr><th>الاسم واللقب</th><th>نوع الوثيقة</th><th>رقم الهوية</th><th>تاريخ ومكان الميلاد</th><th>الجنسية</th></tr>
+                <tr><th>${t("full_name")}</th><th>${t("document_type")}</th><th>${t("id_number")}</th><th>${t("birth_date_place")}</th><th>${t("nationality")}</th></tr>
                 ${data.guests.map((g: any) => `
                    <tr>
                       <td>${g.full_name}</td>
                       <td>${g.id_document_type || '-'}</td>
                       <td>${g.id_document_number || '-'}</td>
-                      <td>${g.date_of_birth || '-'} بـ ${g.place_of_birth || '-'}</td>
+                      <td>${g.date_of_birth || '-'} ${t("born_in_connector")} ${g.place_of_birth || '-'}</td>
                       <td>${g.nationality || '-'}</td>
                    </tr>
                 `).join('')}
-                ${data.guests.length === 0 ? '<tr><td colspan="5" style="text-align:center;">لا يوجد مرافقين، النزيل بمفرده.</td></tr>' : ''}
+                ${data.guests.length === 0 ? `<tr><td colspan="5" style="text-align:center;">${t("no_guests_alone")}</td></tr>` : ''}
              </table>
 
              <div style="margin-top: 50px; display: flex; justify-content: space-between;">
-                <div style="text-align: center;"><p><strong>توقيع النزيل</strong></p></div>
-                <div style="text-align: center;"><p><strong>توقيع مكتب الاستقبال</strong></p></div>
+                <div style="text-align: center;"><p><strong>${t("guest_signature")}</strong></p></div>
+                <div style="text-align: center;"><p><strong>${t("reception_signature")}</strong></p></div>
              </div>
              <script>
                setTimeout(() => { window.print(); window.close(); }, 500);
@@ -190,7 +192,7 @@ export default function ReservationsPage() {
       win.document.close();
     } catch(err) {
       console.error(err);
-      toast.error("حدث خطأ أثناء تحميل بيانات الاستمارة");
+      toast.error(t("police_form_load_error"));
     }
   };
 
@@ -203,11 +205,11 @@ export default function ReservationsPage() {
         amount: reservation.total_price,
         payment_method: "CASH",
       });
-      toast.success("تم إصدار وصل الدفع بنجاح");
+      toast.success(t("receipt_issued"));
       loadData();
     } catch (err) {
       console.error(err);
-      toast.error("حدث خطأ أثناء إصدار الوصل");
+      toast.error(t("receipt_issue_error"));
     }
   };
 
@@ -429,7 +431,7 @@ export default function ReservationsPage() {
                             size="sm" 
                             variant="secondary"
                             onClick={() => handlePrintPoliceForm(res.id, res.guest_name)}
-                            title="استخراج استمارة الشرطة"
+                            title={t("print_police_form")}
                           >
                             <Printer className="h-4 w-4" />
                           </Button>
@@ -439,7 +441,7 @@ export default function ReservationsPage() {
                               variant="outline"
                               className="text-green-600 border-green-200"
                               onClick={() => handleIssueReceipt(res)}
-                              title="إصدار وصل دفع"
+                              title={t("issue_receipt")}
                             >
                               <Receipt className="h-4 w-4" />
                             </Button>

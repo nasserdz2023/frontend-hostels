@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -40,6 +40,7 @@ import { toast } from "sonner";
 
 export default function HostelSettingsPage() {
   const t = useTranslations("youth_hostels");
+  const locale = useLocale();
   const router = useRouter();
 
   // Free Reasons State
@@ -148,10 +149,10 @@ export default function HostelSettingsPage() {
         financial_regime: financialRegime,
         faaj_affiliated: faajAffiliated,
       });
-      toast.success("تم حفظ إعدادات النظام المالي بنجاح");
+      toast.success(t("financial_regime_saved"));
     } catch (error) {
       // If updateProfile doesn't exist yet, just save locally
-      toast.success("تم حفظ الإعدادات");
+      toast.success(t("settings_saved"));
     }
   };
 
@@ -162,10 +163,10 @@ export default function HostelSettingsPage() {
         <div>
           <h1 className="text-2xl font-bold flex items-center gap-2">
             <Settings className="h-6 w-6 text-primary" />
-            إعدادات بيوت الشباب
+            {t("hostels_settings_title")}
           </h1>
           <p className="text-muted-foreground">
-            النظام المالي وأسباب المجانية (Tarification F.A.A.J)
+            {t("hostels_settings_subtitle")}
           </p>
         </div>
       </div>
@@ -175,23 +176,23 @@ export default function HostelSettingsPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Landmark className="h-5 w-5 text-primary" />
-            النظام المالي - Régime Financier
+            {t("financial_regime")}
           </CardTitle>
           <CardDescription>
-            تحديد نوعية التسيير المالي لبيت الشباب (وكالة إيرادات ODEJ أو وكالة مستقلة)
+            {t("financial_regime_desc")}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           {/* Hostel Selector */}
           <div className="space-y-2">
-            <Label>بيت الشباب</Label>
+            <Label>{t("hostel")}</Label>
             <Select value={selectedHostel} onValueChange={setSelectedHostel}>
               <SelectTrigger className="max-w-md">
-                <SelectValue placeholder="اختر بيت الشباب" />
+                <SelectValue placeholder={t("select_hostel")} />
               </SelectTrigger>
               <SelectContent>
                 {hostels.map(h => (
-                  <SelectItem key={h.id} value={h.id}>{h.name_ar}</SelectItem>
+                  <SelectItem key={h.id} value={h.id}>{locale === "ar" ? h.name_ar : (h.name_fr || h.name_ar)}</SelectItem>
                 ))}
               </SelectContent>
             </Select>
@@ -212,13 +213,12 @@ export default function HostelSettingsPage() {
                   <Building2 className={`h-6 w-6 ${financialRegime === "ODEJ" ? "text-primary" : "text-muted-foreground"}`} />
                 </div>
                 <div>
-                  <h3 className="font-bold text-base">وكالة إيرادات ODEJ</h3>
+                  <h3 className="font-bold text-base">{t("odej_regime_title")}</h3>
                   <p className="text-sm text-muted-foreground mt-1">
-                    المداخيل تحوّل مباشرة لحساب ديوان مؤسسات الشباب.
-                    ترويسة الوصولات باسم ODEJ.
+                    {t("odej_regime_desc")}
                   </p>
                   {financialRegime === "ODEJ" && (
-                    <Badge className="mt-2 bg-primary">مفعّل</Badge>
+                    <Badge className="mt-2 bg-primary">{t("enabled")}</Badge>
                   )}
                 </div>
               </div>
@@ -237,13 +237,12 @@ export default function HostelSettingsPage() {
                   <CreditCard className={`h-6 w-6 ${financialRegime === "INDEPENDENT" ? "text-primary" : "text-muted-foreground"}`} />
                 </div>
                 <div>
-                  <h3 className="font-bold text-base">وكالة إيرادات مستقلة</h3>
+                  <h3 className="font-bold text-base">{t("independent_regime_title")}</h3>
                   <p className="text-sm text-muted-foreground mt-1">
-                    بيت الشباب يملك استقلالية مالية خاصة (Régie indépendante).
-                    ترويسة الوصولات باسم بيت الشباب.
+                    {t("independent_regime_desc")}
                   </p>
                   {financialRegime === "INDEPENDENT" && (
-                    <Badge className="mt-2 bg-primary">مفعّل</Badge>
+                    <Badge className="mt-2 bg-primary">{t("enabled")}</Badge>
                   )}
                 </div>
               </div>
@@ -258,9 +257,9 @@ export default function HostelSettingsPage() {
                 <ShieldCheck className="h-5 w-5 text-amber-600" />
               </div>
               <div>
-                <h3 className="font-medium">الانتساب لـ F.A.A.J</h3>
+                <h3 className="font-medium">{t("faaj_affiliation_title")}</h3>
                 <p className="text-sm text-muted-foreground">
-                  الفيدرالية الجزائرية لبيوت الشباب - تطبيق التسعيرة المدعمة لحاملي البطاقة
+                  {t("faaj_affiliation_desc")}
                 </p>
               </div>
             </div>
@@ -272,14 +271,14 @@ export default function HostelSettingsPage() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="yes">منتسب</SelectItem>
-                <SelectItem value="no">غير منتسب</SelectItem>
+                <SelectItem value="yes">{t("affiliated")}</SelectItem>
+                <SelectItem value="no">{t("not_affiliated")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
           <Button onClick={handleSaveFinancialRegime}>
-            حفظ إعدادات النظام المالي
+            {t("save_financial_regime")}
           </Button>
         </CardContent>
       </Card>
@@ -291,10 +290,10 @@ export default function HostelSettingsPage() {
             <div>
               <CardTitle className="flex items-center gap-2">
                 <Percent className="h-5 w-5 text-green-600" />
-                أسباب المجانية والتخفيضات
+                {t("free_reasons_and_discounts")}
               </CardTitle>
               <CardDescription>
-                التسعيرة العمومية المدعمة (F.A.A.J) - إدارة فئات التخفيض والإعفاء
+                {t("free_reasons_faaj_desc")}
               </CardDescription>
             </div>
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
@@ -309,39 +308,39 @@ export default function HostelSettingsPage() {
                   }
                 >
                   <Plus className="h-4 w-4 mr-2" />
-                  إضافة سبب
+                  {t("add_reason")}
                 </Button>
               </DialogTrigger>
               <DialogContent>
                 <DialogHeader>
                   <DialogTitle>
-                    {editingReason?.id ? "تعديل سبب" : "إضافة سبب مجانية"}
+                    {editingReason?.id ? t("edit_reason") : t("add_free_reason")}
                   </DialogTitle>
                 </DialogHeader>
                 <div className="space-y-4">
                   <div className="space-y-2">
-                    <Label>الرمز (Code) *</Label>
+                    <Label>{t("code")} *</Label>
                     <Input
                       value={editingReason?.code || ""}
                       onChange={(e) =>
                         setEditingReason({ ...editingReason, code: e.target.value })
                       }
                       disabled={!!editingReason?.id}
-                      placeholder="مثال: EMPLOYEE, UNDER30, FAAJ_HOLDER"
+                      placeholder={t("code_placeholder")}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>الاسم بالعربية *</Label>
+                    <Label>{t("name_ar")} *</Label>
                     <Input
                       value={editingReason?.name_ar || ""}
                       onChange={(e) =>
                         setEditingReason({ ...editingReason, name_ar: e.target.value })
                       }
-                      placeholder="مثال: موظف قطاع الشباب والرياضة"
+                      placeholder={t("reason_name_ar_placeholder")}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>الاسم بالفرنسية</Label>
+                    <Label>{t("name_fr")}</Label>
                     <Input
                       value={editingReason?.name_fr || ""}
                       onChange={(e) =>
@@ -350,7 +349,7 @@ export default function HostelSettingsPage() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>الوصف</Label>
+                    <Label>{t("description")}</Label>
                     <Input
                       value={editingReason?.description || ""}
                       onChange={(e) =>
@@ -359,7 +358,7 @@ export default function HostelSettingsPage() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>نسبة التخفيض (%)</Label>
+                    <Label>{t("discount_percentage")} (%)</Label>
                     <Input
                       type="number"
                       min={0}
@@ -374,7 +373,7 @@ export default function HostelSettingsPage() {
                     />
                   </div>
                   <Button onClick={editingReason?.id ? handleUpdate : handleCreate}>
-                    {editingReason?.id ? "تحديث" : "إنشاء"}
+                    {editingReason?.id ? t("update") : t("create")}
                   </Button>
                 </div>
               </DialogContent>
@@ -402,16 +401,16 @@ export default function HostelSettingsPage() {
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <h3 className="font-bold">{reason.name_ar}</h3>
+                    <h3 className="font-bold">{locale === "ar" ? reason.name_ar : (reason.name_fr || reason.name_ar)}</h3>
                     <Badge variant={reason.is_active ? "default" : "secondary"}>
-                      {reason.is_active ? "مفعّل" : "معطّل"}
+                      {reason.is_active ? t("enabled") : t("disabled")}
                     </Badge>
                   </div>
                   {reason.name_fr && (
                     <p className="text-sm text-muted-foreground mb-1">{reason.name_fr}</p>
                   )}
                   <div className="flex items-center justify-between mt-2">
-                    <span className="text-sm text-muted-foreground">نسبة التخفيض</span>
+                    <span className="text-sm text-muted-foreground">{t("discount_percentage")}</span>
                     <span className="font-bold text-green-600 text-lg">
                       {reason.discount_percentage}%
                     </span>
@@ -426,7 +425,7 @@ export default function HostelSettingsPage() {
                       onClick={() => handleToggleActive(reason)}
                     >
                       <CheckCircle className="h-3 w-3 mr-1" />
-                      {reason.is_active ? "تعطيل" : "تفعيل"}
+                      {reason.is_active ? t("disable") : t("enable")}
                     </Button>
                     <Button
                       variant="outline"
