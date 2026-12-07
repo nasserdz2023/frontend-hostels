@@ -11,6 +11,16 @@ interface ProtectedRouteProps {
     requiredPermission?: { module: string; action: string };
 }
 
+interface RequireRoleProps {
+    role: string | string[];
+    children: ReactNode;
+}
+
+export function RequireRole({ role, children }: RequireRoleProps) {
+    const roles = Array.isArray(role) ? role : [role];
+    return <ProtectedRoute requiredRole={roles}>{children}</ProtectedRoute>;
+}
+
 export function ProtectedRoute({
     children,
     requiredRole,

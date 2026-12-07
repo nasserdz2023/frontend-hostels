@@ -1,12 +1,13 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import {
     Settings,
     Menu,
     LogOut,
-    Calendar,
+    BedDouble,
+    LayoutGrid,
 } from "lucide-react";
 import { Link, useRouter, usePathname } from "@/i18n/routing";
 
@@ -36,7 +37,14 @@ export function Header({ onMenuClick, isSidebarCollapsed, navigationMode = 'clas
     const t = useTranslations("common"); // Fallback to common or specific namespace
     const tNav = useTranslations("nav");
     const themeColor = useSettingsStore((state) => state.themeColor);
+    const locale = useLocale();
     const router = useRouter();
+    const [dashboardHref, setDashboardHref] = useState(`/${locale}/dashboard`);
+    useEffect(() => {
+        if (typeof window !== "undefined" && window.location.hostname.includes("djs68.com")) {
+            setDashboardHref(`https://djs68.com/${locale}/dashboard`);
+        }
+    }, [locale]);
     const pathname = usePathname();
 
     // No maintenance mode — simple header
@@ -63,7 +71,11 @@ export function Header({ onMenuClick, isSidebarCollapsed, navigationMode = 'clas
         } finally {
             // Always clear client state regardless of API result
             logout();
-            router.push("/login");
+            if (typeof window !== "undefined" && window.location.hostname.includes("djs68.com")) {
+                window.location.href = `https://djs68.com/${locale}/login`;
+            } else {
+                router.push("/login");
+            }
         }
     };
 
@@ -75,6 +87,16 @@ export function Header({ onMenuClick, isSidebarCollapsed, navigationMode = 'clas
         )}>
             {/* Left Section: Apps Menu & Brand */}
             <div className="flex items-center gap-2">
+                {/* Main Dashboard / App Switcher */}
+                <a
+                    href={dashboardHref}
+                    title={tNav("dashboard")}
+                    aria-label={tNav("dashboard")}
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-md text-primary-foreground/80 hover:text-primary-foreground hover:bg-primary-foreground/10 transition-colors"
+                >
+                    <LayoutGrid className="h-5 w-5" />
+                </a>
+
                 {/* Menu Toggle Button */}
                 <Button
                     variant="ghost"
@@ -85,22 +107,11 @@ export function Header({ onMenuClick, isSidebarCollapsed, navigationMode = 'clas
                     <Menu className="h-5 w-5" />
                 </Button>
 
-                <Link href="/activities" className="flex items-center">
+                <Link href="/admin-hostels" className="flex items-center">
                     <div className="font-semibold text-base hidden md:block text-primary-foreground ms-2">
                         <div className="flex items-center gap-2">
-                            <Calendar className="h-5 w-5" />
-                            <span>{(() => {
-                                if (pathname.includes('/activities/events')) return tNav('events');
-                                if (pathname.includes('/activities/programs')) return tNav('programs');
-                                if (pathname.includes('/activities/seasons')) return tNav('seasons');
-                                if (pathname.includes('/activities/approvals')) return tNav('approvals');
-                                if (pathname.includes('/activities/awards')) return tNav('awards');
-                                if (pathname.includes('/activities')) return tNav('activities');
-                                if (pathname.includes('/talents')) return tNav('talents_innovation');
-                                if (pathname.includes('/animator-registration')) return tNav('animator_registration');
-                                if (pathname.includes('/badges')) return tNav('badges_management');
-                                return tNav('activities_management');
-                            })()}</span>
+                            <BedDouble className="h-5 w-5" />
+                            <span>{tNav('hostels')}</span>
                         </div>
                     </div>
                 </Link>

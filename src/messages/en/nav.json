@@ -1,22 +1,23 @@
 {
-    "hostels_management": "Hostels Management",
-    "hostels": "Hostels",
-    "hostels_list": "Hostels List",
-    "hostels_create": "Create Hostel",
-    "rooms": "Rooms",
-    "reservations": "Reservations",
-    "guests": "Guests",
-    "maintenance": "Maintenance",
-    "settings": "Settings",
-    "dashboard": "Dashboard",
-    "institutions": "Institutions",
-    "notifications": "Notifications",
-    "profile": "Profile",
-    "roleLabels": {
-        "DEV_ADMIN": "System Admin",
-        "DIRECTOR": "Director General",
-        "DEPT_HEAD": "Department Head",
-        "OFFICE_HEAD": "Office Head",
-        "EMPLOYEE": "Employee"
-    }
+  "hostels_management": "Hostels Management",
+  "hostels": "Hostels",
+  "hostels_list": "Hostels List",
+  "hostels_create": "Create Hostel",
+  "rooms": "Rooms",
+  "reservations": "Reservations",
+  "guests": "Guests",
+  "maintenance": "Maintenance",
+  "settings": "Settings",
+  "dashboard": "Dashboard",
+  "institutions": "Institutions",
+  "notifications": "Notifications",
+  "profile": "Profile",
+  "roleLabels": {
+    "DEV_ADMIN": "System Admin",
+    "DIRECTOR": "Director General",
+    "DEPT_HEAD": "Department Head",
+    "OFFICE_HEAD": "Office Head",
+    "EMPLOYEE": "Employee"
+  },
+  "roles": "Roles & Permissions"
 }

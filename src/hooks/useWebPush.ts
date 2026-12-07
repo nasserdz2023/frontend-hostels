@@ -17,6 +17,25 @@ const urlBase64ToUint8Array = (base64String: string) => {
     return outputArray;
 };
 
+// Push is an optional enhancement: in dev/preview environments the browser
+// push service (FCM) is often unreachable, which surfaces as these errors.
+// They are expected and must degrade silently (no console.error, no toast),
+// otherwise they pollute the console and trip the error overlay.
+const GRACEFUL_PUSH_ERROR_NAMES = ["AbortError", "NotAllowedError", "NotSupportedError"];
+
+const isGracefulPushError = (error: unknown): boolean => {
+    const name = (error as { name?: unknown } | null | undefined)?.name;
+    return typeof name === "string" && GRACEFUL_PUSH_ERROR_NAMES.includes(name);
+};
+
+// ServiceWorkerRegister.tsx already registers /sw.js, so re-registering on
+// every hook mount is a redundant round-trip. Reuse the existing
+// registration when present and only register as a fallback.
+const getServiceWorkerRegistration = async (): Promise<ServiceWorkerRegistration> => {
+    const existing = await navigator.serviceWorker.getRegistration("/sw.js");
+    return existing ?? (await navigator.serviceWorker.register("/sw.js"));
+};
+
 export function useWebPush() {
     const [isSupported, setIsSupported] = useState(false);
     const [subscription, setSubscription] = useState<PushSubscription | null>(null);
@@ -53,7 +72,7 @@ export function useWebPush() {
         }
 
         try {
-            const registration = await navigator.serviceWorker.register('/sw.js');
+            const registration = await getServiceWorkerRegistration();
             let sub = await registration.pushManager.getSubscription();
 
             // Auto-subscribe if permission is granted but no sub exists (e.g. data cleared)
@@ -77,6 +96,12 @@ export function useWebPush() {
 
             return sub;
         } catch (error) {
+            if (isGracefulPushError(error)) {
+                // Push service unreachable / permission denied / unsupported:
+                // continue without push instead of surfacing an error.
+                console.warn("Web Push unavailable (push service error), continuing without push");
+                return null;
+            }
             console.error("Error getting push subscription:", error);
             return null;
         } finally {
@@ -122,7 +147,7 @@ export function useWebPush() {
                 return false;
             }
 
-            const registration = await navigator.serviceWorker.register('/sw.js');
+            const registration = await getServiceWorkerRegistration();
             const vapidPublicKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
 
             if (!vapidPublicKey) {

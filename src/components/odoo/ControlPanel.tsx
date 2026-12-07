@@ -36,6 +36,7 @@ interface ControlPanelProps {
     // View Switcher props
     viewType?: "list" | "kanban";
     onViewChange?: (view: "list" | "kanban") => void;
+    hideViewSwitcher?: boolean;
     onCreateClick?: () => void;
     createLabel?: string;
     className?: string;
@@ -61,6 +62,7 @@ export function ControlPanel({
     actions,
     viewType = "list",
     onViewChange,
+    hideViewSwitcher = false,
     onCreateClick,
     createLabel,
     className,
@@ -119,24 +121,26 @@ export function ControlPanel({
                 </div>
 
                 {/* Right Side: View Switcher */}
-                <div className="flex items-center bg-muted rounded-lg p-0.5 shrink-0">
-                    <Button
-                        variant="ghost"
-                        size="sm"
-                        className={cn("h-7 px-2 rounded-md", viewType === "list" ? "bg-card shadow-sm text-primary" : "text-muted-foreground hover:text-foreground")}
-                        onClick={() => onViewChange?.("list")}
-                    >
-                        <LayoutList className="h-4 w-4" />
-                    </Button>
-                    <Button
-                        variant="ghost"
-                        size="sm"
-                        className={cn("h-7 px-2 rounded-md", viewType === "kanban" ? "bg-card shadow-sm text-primary" : "text-muted-foreground hover:text-foreground")}
-                        onClick={() => onViewChange?.("kanban")}
-                    >
-                        <LayoutGrid className="h-4 w-4" />
-                    </Button>
-                </div>
+                {!hideViewSwitcher && (
+                    <div className="flex items-center bg-muted rounded-lg p-0.5 shrink-0">
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            className={cn("h-7 px-2 rounded-md", viewType === "list" ? "bg-card shadow-sm text-primary" : "text-muted-foreground hover:text-foreground")}
+                            onClick={() => onViewChange?.("list")}
+                        >
+                            <LayoutList className="h-4 w-4" />
+                        </Button>
+                        <Button
+                            variant="ghost"
+                            size="sm"
+                            className={cn("h-7 px-2 rounded-md", viewType === "kanban" ? "bg-card shadow-sm text-primary" : "text-muted-foreground hover:text-foreground")}
+                            onClick={() => onViewChange?.("kanban")}
+                        >
+                            <LayoutGrid className="h-4 w-4" />
+                        </Button>
+                    </div>
+                )}
             </div>
 
             {/* Bottom Row: Advanced Search (Odoo Style) */}

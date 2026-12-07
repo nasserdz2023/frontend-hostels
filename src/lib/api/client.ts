@@ -138,7 +138,15 @@ const api: AxiosInstance = axios.create({
     timeout: 30000,
     withCredentials: true, // Enable sending cookies with requests (httpOnly cookie auth)
     paramsSerializer: {
-        serialize: (params: Record<string, unknown>) => {
+        serialize: (params: unknown): string => {
+            if (params instanceof URLSearchParams) {
+                const urlParams = new URLSearchParams();
+                params.forEach((value, key) => urlParams.append(key, value));
+                return urlParams.toString();
+            }
+            if (params === null || typeof params !== 'object') {
+                throw new TypeError('paramsSerializer: expected a plain object or a URLSearchParams instance');
+            }
             const searchParams = new URLSearchParams();
             for (const [key, value] of Object.entries(params)) {
                 if (Array.isArray(value)) {

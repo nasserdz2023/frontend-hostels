@@ -1,22 +1,23 @@
 {
-    "hostels_management": "إدارة النزل",
-    "hostels": "النزل",
-    "hostels_list": "قائمة النزل",
-    "hostels_create": "إنشاء نزل",
-    "rooms": "الغرف",
-    "reservations": "الحجوزات",
-    "guests": "الضيوف",
-    "maintenance": "الصيانة",
-    "settings": "الإعدادات",
-    "dashboard": "لوحة التحكم",
-    "institutions": "المؤسسات",
-    "notifications": "الإشعارات",
-    "profile": "الملف الشخصي",
-    "roleLabels": {
-        "DEV_ADMIN": "مدير النظام",
-        "DIRECTOR": "المدير العام",
-        "DEPT_HEAD": "رئيس مصلحة",
-        "OFFICE_HEAD": "رئيس مكتب",
-        "EMPLOYEE": "موظف"
-    }
+  "hostels_management": "إدارة النزل",
+  "hostels": "النزل",
+  "hostels_list": "قائمة النزل",
+  "hostels_create": "إنشاء نزل",
+  "rooms": "الغرف",
+  "reservations": "الحجوزات",
+  "guests": "الضيوف",
+  "maintenance": "الصيانة",
+  "settings": "الإعدادات",
+  "dashboard": "لوحة التحكم",
+  "institutions": "المؤسسات",
+  "notifications": "الإشعارات",
+  "profile": "الملف الشخصي",
+  "roleLabels": {
+    "DEV_ADMIN": "مدير النظام",
+    "DIRECTOR": "المدير العام",
+    "DEPT_HEAD": "رئيس مصلحة",
+    "OFFICE_HEAD": "رئيس مكتب",
+    "EMPLOYEE": "موظف"
+  },
+  "roles": "الأدوار والصلاحيات"
 }

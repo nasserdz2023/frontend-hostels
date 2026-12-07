@@ -1,22 +1,23 @@
 {
-    "hostels_management": "Gestion des Hébergements",
-    "hostels": "Hébergements",
-    "hostels_list": "Liste des Hébergements",
-    "hostels_create": "Créer un Hébergement",
-    "rooms": "Chambres",
-    "reservations": "Réservations",
-    "guests": "Invités",
-    "maintenance": "Maintenance",
-    "settings": "Paramètres",
-    "dashboard": "Tableau de bord",
-    "institutions": "Institutions",
-    "notifications": "Notifications",
-    "profile": "Profil",
-    "roleLabels": {
-        "DEV_ADMIN": "Admin Système",
-        "DIRECTOR": "Directeur Général",
-        "DEPT_HEAD": "Chef de Service",
-        "OFFICE_HEAD": "Chef de Bureau",
-        "EMPLOYEE": "Employé"
-    }
+  "hostels_management": "Gestion des Hébergements",
+  "hostels": "Hébergements",
+  "hostels_list": "Liste des Hébergements",
+  "hostels_create": "Créer un Hébergement",
+  "rooms": "Chambres",
+  "reservations": "Réservations",
+  "guests": "Invités",
+  "maintenance": "Maintenance",
+  "settings": "Paramètres",
+  "dashboard": "Tableau de bord",
+  "institutions": "Institutions",
+  "notifications": "Notifications",
+  "profile": "Profil",
+  "roleLabels": {
+    "DEV_ADMIN": "Admin Système",
+    "DIRECTOR": "Directeur Général",
+    "DEPT_HEAD": "Chef de Service",
+    "OFFICE_HEAD": "Chef de Bureau",
+    "EMPLOYEE": "Employé"
+  },
+  "roles": "Rôles et permissions"
 }
